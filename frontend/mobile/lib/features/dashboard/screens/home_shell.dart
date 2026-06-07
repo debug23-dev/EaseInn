@@ -72,7 +72,7 @@ class _HomeShellState extends ConsumerState<HomeShell> {
           context.go(routes[index]);
         },
         type: BottomNavigationBarType.fixed,
-        selectedItemColor: const Color(0xFF1B5E20),
+        selectedItemColor: const Color(0xFF0F172A),
         unselectedItemColor: Colors.grey,
         items: navItems,
       ),

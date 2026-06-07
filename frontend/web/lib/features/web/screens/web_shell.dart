@@ -25,7 +25,7 @@ class WebShell extends ConsumerWidget {
           Container(
             width: _sidebarWidth,
             decoration: const BoxDecoration(
-              color: Color(0xFF1B5E20),
+              color: Color(0xFF0F172A),
               boxShadow: [
                 BoxShadow(
                   color: Colors.black26,
@@ -203,7 +203,7 @@ class WebShell extends ConsumerWidget {
                 _buildHeader(context, ref, user, currentPath),
                 Expanded(
                   child: Container(
-                    color: const Color(0xFFF5F5F5),
+                    color: const Color(0xFFF8FAFC),
                     child: child,
                   ),
                 ),
@@ -554,13 +554,13 @@ class WebShell extends ConsumerWidget {
                   children: [
                     CircleAvatar(
                       radius: 16,
-                      backgroundColor: const Color(0xFF1B5E20).withOpacity(0.1),
+                      backgroundColor: const Color(0xFF0F172A).withOpacity(0.1),
                       child: Text(
                         user?.name.isNotEmpty == true
                             ? user!.name[0].toUpperCase()
                             : '?',
                         style: const TextStyle(
-                          color: Color(0xFF1B5E20),
+                          color: Color(0xFF0F172A),
                           fontWeight: FontWeight.bold,
                           fontSize: 13,
                         ),

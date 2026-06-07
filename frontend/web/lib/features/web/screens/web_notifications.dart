@@ -91,8 +91,8 @@ class _WebNotificationsScreenState
                     label: Text(filter),
                     selected: isSelected,
                     onSelected: (selected) { if (selected) setState(() => _selectedFilter = filter); },
-                    selectedColor: const Color(0xFF1B5E20).withOpacity(0.15),
-                    labelStyle: TextStyle(color: isSelected ? const Color(0xFF1B5E20) : Colors.black87, fontWeight: isSelected ? FontWeight.bold : FontWeight.normal),
+                    selectedColor: const Color(0xFF0F172A).withOpacity(0.15),
+                    labelStyle: TextStyle(color: isSelected ? const Color(0xFF0F172A) : Colors.black87, fontWeight: isSelected ? FontWeight.bold : FontWeight.normal),
                   ),
                 );
               }).toList(),

@@ -674,7 +674,7 @@ class _WebAuditLogScreenState extends ConsumerState<WebAuditLogScreen> {
         return AlertDialog(
           title: Row(
             children: [
-              const Icon(Icons.history, size: 20, color: Color(0xFF1B5E20)),
+              const Icon(Icons.history, size: 20, color: Color(0xFF0F172A)),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
@@ -778,7 +778,7 @@ class _WebAuditLogScreenState extends ConsumerState<WebAuditLogScreen> {
             style: const TextStyle(
               fontWeight: FontWeight.bold,
               fontSize: 14,
-              color: Color(0xFF1B5E20),
+              color: Color(0xFF0F172A),
             ),
           ),
           const Divider(),

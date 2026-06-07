@@ -58,7 +58,7 @@ class _ChangePasswordScreenState extends ConsumerState<ChangePasswordScreen> {
             key: _formKey,
             child: Column(
               children: [
-                const Icon(Icons.password, size: 64, color: Color(0xFF1B5E20)),
+                const Icon(Icons.password, size: 64, color: Color(0xFF0F172A)),
                 const SizedBox(height: 24),
                 AppTextField(
                   label: 'Current Password',

@@ -42,7 +42,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(Icons.hotel, size: 80, color: Color(0xFF1B5E20)),
+            Icon(Icons.hotel, size: 80, color: Color(0xFF0F172A)),
             SizedBox(height: 16),
             Text(
               'EaseInn',
@@ -51,7 +51,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
             SizedBox(height: 4),
             Text(
               'Staff Portal',
-              style: TextStyle(fontSize: 14, color: Color(0xFF1B5E20), fontWeight: FontWeight.w600),
+              style: TextStyle(fontSize: 14, color: Color(0xFF0F172A), fontWeight: FontWeight.w600),
             ),
             SizedBox(height: 24),
             CircularProgressIndicator(),
