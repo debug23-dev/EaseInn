@@ -86,7 +86,7 @@ class _MobileNotificationsScreenState
                                 width: 8,
                                 height: 8,
                                 decoration: const BoxDecoration(
-                                  color: Color(0xFF1B5E20),
+                                  color: Color(0xFF0F172A),
                                   shape: BoxShape.circle,
                                 ),
                               )

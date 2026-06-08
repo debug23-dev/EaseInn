@@ -102,7 +102,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  const Icon(Icons.person_add_outlined, size: 64, color: Color(0xFF1B5E20)),
+                  const Icon(Icons.person_add_outlined, size: 64, color: Color(0xFF0F172A)),
                   const SizedBox(height: 16),
                   const Text(
                     'Create Account',

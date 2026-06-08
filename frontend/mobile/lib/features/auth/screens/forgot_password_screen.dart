@@ -61,7 +61,7 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
                   key: _formKey,
                   child: Column(
                     children: [
-                      const Icon(Icons.lock_outline, size: 64, color: Color(0xFF1B5E20)),
+                      const Icon(Icons.lock_outline, size: 64, color: Color(0xFF0F172A)),
                       const SizedBox(height: 16),
                       const Text('Forgot Password?', style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
                       const SizedBox(height: 8),

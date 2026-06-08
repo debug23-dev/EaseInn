@@ -96,7 +96,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                 _buildSectionTitle('AI Insights'),
                 Card(
                   child: ListTile(
-                    leading: const Icon(Icons.psychology, color: Color(0xFF1B5E20)),
+                    leading: const Icon(Icons.psychology, color: Color(0xFF0F172A)),
                     title: const Text('Pricing Suggestions'),
                     subtitle: const Text('AI-powered room pricing recommendations'),
                     trailing: const Icon(Icons.chevron_right),

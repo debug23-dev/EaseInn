@@ -1697,12 +1697,12 @@ class _WebRoomsScreenState extends ConsumerState<WebRoomsScreen> {
                         ),
                         child: Row(
                           children: [
-                            const Icon(Icons.info_outline, color: Color(0xFF1B5E20), size: 18),
+                            const Icon(Icons.info_outline, color: Color(0xFF0F172A), size: 18),
                             const SizedBox(width: 8),
                             Expanded(
                               child: Text(
                                 'All rooms will have identical settings. Room numbers auto-generated (R001, R002...), codes (RM-0001, RM-0002...).',
-                                style: const TextStyle(fontSize: 11, color: Color(0xFF1B5E20)),
+                                style: const TextStyle(fontSize: 11, color: Color(0xFF0F172A)),
                               ),
                             ),
                           ],

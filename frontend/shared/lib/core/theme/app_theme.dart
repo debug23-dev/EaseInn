@@ -3,9 +3,9 @@ import 'package:flutter/material.dart';
 class AppTheme {
   AppTheme._();
 
-  static const _primaryColor = Color(0xFF1B5E20);
-  static const _secondaryColor = Color(0xFF4CAF50);
-  static const _surfaceColor = Color(0xFFF5F5F5);
+  static const _primaryColor = Color(0xFF0F172A);
+  static const _secondaryColor = Color(0xFF2563EB);
+  static const _surfaceColor = Color(0xFFF8FAFC);
 
   static final lightTheme = ThemeData(
     useMaterial3: true,

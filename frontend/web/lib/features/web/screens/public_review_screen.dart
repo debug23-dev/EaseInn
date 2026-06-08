@@ -149,7 +149,7 @@ class _PublicReviewScreenState extends ConsumerState<PublicReviewScreen> {
       padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 28),
       decoration: BoxDecoration(
         gradient: const LinearGradient(
-          colors: [Color(0xFF1B5E20), Color(0xFF2E7D32)],
+          colors: [Color(0xFF0F172A), Color(0xFF2E7D32)],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
@@ -172,7 +172,7 @@ class _PublicReviewScreenState extends ConsumerState<PublicReviewScreen> {
         padding: EdgeInsets.all(48),
         child: Column(
           children: [
-            CircularProgressIndicator(color: Color(0xFF1B5E20)),
+            CircularProgressIndicator(color: Color(0xFF0F172A)),
             SizedBox(height: 16),
             Text('Validating your review link...', style: TextStyle(color: Colors.grey)),
           ],
@@ -211,13 +211,13 @@ class _PublicReviewScreenState extends ConsumerState<PublicReviewScreen> {
             Container(
               padding: const EdgeInsets.all(20),
               decoration: const BoxDecoration(
-                color: Color(0xFF1B5E20),
+                color: Color(0xFF0F172A),
                 shape: BoxShape.circle,
               ),
               child: const Icon(Icons.check, color: Colors.white, size: 48),
             ),
             const SizedBox(height: 24),
-            const Text('Thank You!', style: TextStyle(fontSize: 26, fontWeight: FontWeight.bold, color: Color(0xFF1B5E20))),
+            const Text('Thank You!', style: TextStyle(fontSize: 26, fontWeight: FontWeight.bold, color: Color(0xFF0F172A))),
             const SizedBox(height: 12),
             Text(
               'Your review for $_propertyName has been submitted successfully. We truly appreciate your feedback!',
@@ -243,13 +243,13 @@ class _PublicReviewScreenState extends ConsumerState<PublicReviewScreen> {
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: const Color(0xFF1B5E20).withOpacity(0.06),
+                color: const Color(0xFF0F172A).withOpacity(0.06),
                 borderRadius: BorderRadius.circular(10),
-                border: Border.all(color: const Color(0xFF1B5E20).withOpacity(0.2)),
+                border: Border.all(color: const Color(0xFF0F172A).withOpacity(0.2)),
               ),
               child: Row(
                 children: [
-                  const Icon(Icons.hotel, color: Color(0xFF1B5E20), size: 20),
+                  const Icon(Icons.hotel, color: Color(0xFF0F172A), size: 20),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Column(
@@ -363,7 +363,7 @@ class _PublicReviewScreenState extends ConsumerState<PublicReviewScreen> {
               child: ElevatedButton(
                 onPressed: _isSubmitting ? null : _submitReview,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF1B5E20),
+                  backgroundColor: const Color(0xFF0F172A),
                   foregroundColor: Colors.white,
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                 ),
