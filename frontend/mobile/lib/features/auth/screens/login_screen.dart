@@ -80,7 +80,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  const Icon(Icons.hotel, size: 64, color: Color(0xFF1B5E20)),
+                  const Icon(Icons.hotel, size: 64, color: Color(0xFF0F172A)),
                   const SizedBox(height: 8),
                   const Text(
                     'EaseInn',
@@ -91,7 +91,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   const Text(
                     'Staff Portal',
                     textAlign: TextAlign.center,
-                    style: TextStyle(fontSize: 14, color: Color(0xFF1B5E20), fontWeight: FontWeight.w600),
+                    style: TextStyle(fontSize: 14, color: Color(0xFF0F172A), fontWeight: FontWeight.w600),
                   ),
                   const SizedBox(height: 8),
                   Text(

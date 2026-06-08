@@ -20,12 +20,12 @@ class ProfileScreen extends ConsumerWidget {
           children: [
             CircleAvatar(
               radius: 50,
-              backgroundColor: const Color(0xFF1B5E20).withValues(alpha: 0.1),
+              backgroundColor: const Color(0xFF0F172A).withValues(alpha: 0.1),
               backgroundImage: (user.profileImage.isNotEmpty) ? NetworkImage(resolveImageUrl(user.profileImage)) : null,
               child: (user.profileImage.isEmpty)
                   ? Text(
                       user.name.isNotEmpty ? user.name[0].toUpperCase() : '?',
-                      style: const TextStyle(fontSize: 36, fontWeight: FontWeight.bold, color: Color(0xFF1B5E20)),
+                      style: const TextStyle(fontSize: 36, fontWeight: FontWeight.bold, color: Color(0xFF0F172A)),
                     )
                   : null,
             ),

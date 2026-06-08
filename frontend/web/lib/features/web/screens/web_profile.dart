@@ -205,14 +205,11 @@ class _WebProfileScreenState extends ConsumerState<WebProfileScreen>
                       children: [
                         CircleAvatar(
                           radius: 36,
-                          backgroundColor: const Color(
-                            0xFF1B5E20,
-                          ).withOpacity(0.1),
-                          backgroundImage:
-                              (user?.profileImage.isNotEmpty == true)
-                              ? NetworkImage(
-                                  resolveImageUrl(user!.profileImage),
-                                )
+
+                          backgroundColor: const Color(0xFF0F172A).withOpacity(0.1),
+                          backgroundImage: (user?.profileImage.isNotEmpty == true)
+                              ? NetworkImage(resolveImageUrl(user!.profileImage))
+
                               : null,
                           child: (user?.profileImage.isNotEmpty != true)
                               ? Text(
@@ -222,7 +219,7 @@ class _WebProfileScreenState extends ConsumerState<WebProfileScreen>
                                   style: const TextStyle(
                                     fontSize: 28,
                                     fontWeight: FontWeight.bold,
-                                    color: Color(0xFF1B5E20),
+                                    color: Color(0xFF0F172A),
                                   ),
                                 )
                               : null,
@@ -233,7 +230,7 @@ class _WebProfileScreenState extends ConsumerState<WebProfileScreen>
                           child: Container(
                             padding: const EdgeInsets.all(4),
                             decoration: BoxDecoration(
-                              color: const Color(0xFF1B5E20),
+                              color: const Color(0xFF0F172A),
                               shape: BoxShape.circle,
                               border: Border.all(color: Colors.white, width: 2),
                             ),
@@ -308,8 +305,8 @@ class _WebProfileScreenState extends ConsumerState<WebProfileScreen>
               Tab(text: 'Change Password'),
               Tab(text: 'My Activity Log'),
             ],
-            labelColor: const Color(0xFF1B5E20),
-            indicatorColor: const Color(0xFF1B5E20),
+            labelColor: const Color(0xFF0F172A),
+            indicatorColor: const Color(0xFF0F172A),
             unselectedLabelColor: Colors.grey,
           ),
           const SizedBox(height: 16),
@@ -588,7 +585,7 @@ class _WebProfileScreenState extends ConsumerState<WebProfileScreen>
                     ),
                     value: _bookingAlerts,
                     onChanged: (v) => setState(() => _bookingAlerts = v),
-                    activeThumbColor: const Color(0xFF1B5E20),
+                    activeThumbColor: const Color(0xFF0F172A),
                   ),
                   SwitchListTile(
                     title: const Text(
@@ -604,7 +601,7 @@ class _WebProfileScreenState extends ConsumerState<WebProfileScreen>
                     ),
                     value: _taskAlerts,
                     onChanged: (v) => setState(() => _taskAlerts = v),
-                    activeThumbColor: const Color(0xFF1B5E20),
+                    activeThumbColor: const Color(0xFF0F172A),
                   ),
                   SwitchListTile(
                     title: const Text(
@@ -620,7 +617,7 @@ class _WebProfileScreenState extends ConsumerState<WebProfileScreen>
                     ),
                     value: _feedbackAlerts,
                     onChanged: (v) => setState(() => _feedbackAlerts = v),
-                    activeThumbColor: const Color(0xFF1B5E20),
+                    activeThumbColor: const Color(0xFF0F172A),
                   ),
                   SwitchListTile(
                     title: const Text(
@@ -636,7 +633,7 @@ class _WebProfileScreenState extends ConsumerState<WebProfileScreen>
                     ),
                     value: _emailNotifications,
                     onChanged: (v) => setState(() => _emailNotifications = v),
-                    activeThumbColor: const Color(0xFF1B5E20),
+                    activeThumbColor: const Color(0xFF0F172A),
                   ),
                 ]),
               ),
@@ -651,7 +648,7 @@ class _WebProfileScreenState extends ConsumerState<WebProfileScreen>
                   ScaffoldMessenger.of(context).showSnackBar(
                     const SnackBar(
                       content: Text('Preferences saved successfully'),
-                      backgroundColor: Color(0xFF1B5E20),
+                      backgroundColor: Color(0xFF0F172A),
                     ),
                   );
                 },
@@ -879,10 +876,9 @@ class _WebProfileScreenState extends ConsumerState<WebProfileScreen>
         await ref.read(authProvider.notifier).refreshUser();
         if (context.mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text('Profile image updated'),
-              backgroundColor: Color(0xFF1B5E20),
-            ),
+
+            const SnackBar(content: Text('Profile image updated'), backgroundColor: Color(0xFF0F172A)),
+
           );
         }
       } catch (e) {

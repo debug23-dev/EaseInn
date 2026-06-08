@@ -72,8 +72,8 @@ class _WebLoginScreenState extends ConsumerState<WebLoginScreen> {
               borderRadius: BorderRadius.circular(16),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withOpacity(0.08),
-                  blurRadius: 24,
+                  color: Colors.black.withOpacity(0.05),
+                  blurRadius: 32,
                   offset: const Offset(0, 8),
                 ),
               ],
@@ -86,22 +86,24 @@ class _WebLoginScreenState extends ConsumerState<WebLoginScreen> {
                   Container(
                     padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(
-                      color: const Color(0xFF1B5E20).withOpacity(0.1),
+                      color: const Color(0xFF0F172A).withOpacity(0.1),
                       shape: BoxShape.circle,
                     ),
                     child: const Icon(
                       Icons.hotel,
                       size: 48,
-                      color: Color(0xFF1B5E20),
+                      color: Color(0xFF0F172A),
                     ),
                   ),
                   const SizedBox(height: 16),
                   Text(
                     'EaseInn Admin',
                     style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                      fontWeight: FontWeight.bold,
-                      color: const Color(0xFF1B5E20),
-                    ),
+
+                          fontWeight: FontWeight.bold,
+                          color: const Color(0xFF0F172A),
+                        ),
+
                   ),
                   const SizedBox(height: 4),
                   Text(
@@ -202,7 +204,7 @@ class _WebLoginScreenState extends ConsumerState<WebLoginScreen> {
                       _isRegisterMode
                           ? 'Already have an account? Sign In'
                           : "Don't have an account? Register",
-                      style: const TextStyle(color: Color(0xFF1B5E20)),
+                      style: const TextStyle(color: Color(0xFF0F172A)),
                     ),
                   ),
                 ],
