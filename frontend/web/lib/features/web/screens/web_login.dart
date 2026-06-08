@@ -30,13 +30,17 @@ class _WebLoginScreenState extends ConsumerState<WebLoginScreen> {
     if (!_formKey.currentState!.validate()) return;
 
     if (_isRegisterMode) {
-      await ref.read(authProvider.notifier).register(
+      await ref
+          .read(authProvider.notifier)
+          .register(
             name: _nameController.text.trim(),
             email: _emailController.text.trim(),
             password: _passwordController.text,
           );
     } else {
-      await ref.read(authProvider.notifier).login(
+      await ref
+          .read(authProvider.notifier)
+          .login(
             email: _emailController.text.trim(),
             password: _passwordController.text,
           );
@@ -48,10 +52,7 @@ class _WebLoginScreenState extends ConsumerState<WebLoginScreen> {
       context.go('/web/dashboard');
     } else if (auth.error != null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(auth.error!),
-          backgroundColor: Colors.red,
-        ),
+        SnackBar(content: Text(auth.error!), backgroundColor: Colors.red),
       );
     }
   }
@@ -98,9 +99,11 @@ class _WebLoginScreenState extends ConsumerState<WebLoginScreen> {
                   Text(
                     'EaseInn Admin',
                     style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+
                           fontWeight: FontWeight.bold,
                           color: const Color(0xFF0F172A),
                         ),
+
                   ),
                   const SizedBox(height: 4),
                   Text(
@@ -113,8 +116,9 @@ class _WebLoginScreenState extends ConsumerState<WebLoginScreen> {
                   if (_isRegisterMode) ...[
                     TextFormField(
                       controller: _nameController,
-                      validator: (v) =>
-                          (v == null || v.trim().isEmpty) ? 'Name is required' : null,
+                      validator: (v) => (v == null || v.trim().isEmpty)
+                          ? 'Name is required'
+                          : null,
                       decoration: const InputDecoration(
                         labelText: 'Full Name',
                         prefixIcon: Icon(Icons.person_outline),
@@ -127,9 +131,13 @@ class _WebLoginScreenState extends ConsumerState<WebLoginScreen> {
                     controller: _emailController,
                     keyboardType: TextInputType.emailAddress,
                     validator: (v) {
-                      if (v == null || v.trim().isEmpty) return 'Email is required';
-                      final emailRegex = RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$');
-                      if (!emailRegex.hasMatch(v.trim())) return 'Invalid email address';
+                      if (v == null || v.trim().isEmpty)
+                        return 'Email is required';
+                      final emailRegex = RegExp(
+                        r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$',
+                      );
+                      if (!emailRegex.hasMatch(v.trim()))
+                        return 'Invalid email address';
                       return null;
                     },
                     decoration: const InputDecoration(
@@ -143,7 +151,8 @@ class _WebLoginScreenState extends ConsumerState<WebLoginScreen> {
                     controller: _passwordController,
                     obscureText: _obscurePassword,
                     validator: (v) {
-                      if (v == null || v.trim().isEmpty) return 'Password is required';
+                      if (v == null || v.trim().isEmpty)
+                        return 'Password is required';
                       if (v.trim().length < 6) return 'Min 6 characters';
                       return null;
                     },
@@ -152,11 +161,17 @@ class _WebLoginScreenState extends ConsumerState<WebLoginScreen> {
                       prefixIcon: const Icon(Icons.lock_outlined),
                       border: const OutlineInputBorder(),
                       suffixIcon: IconButton(
-                        icon: Icon(_obscurePassword
-                            ? Icons.visibility_off
-                            : Icons.visibility),
-                        onPressed: () =>
-                            setState(() => _obscurePassword = !_obscurePassword),
+                        icon: Icon(
+                          _obscurePassword
+                              ? Icons.visibility_off
+                              : Icons.visibility,
+                        ),
+                        tooltip: _obscurePassword
+                            ? 'Show password'
+                            : 'Hide password',
+                        onPressed: () => setState(
+                          () => _obscurePassword = !_obscurePassword,
+                        ),
                       ),
                     ),
                   ),
