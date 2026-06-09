@@ -1,0 +1,3 @@
+## 2024-05-30 - Tooltips on Generic DataTable Pagination Icons
+**Learning:** In a highly reusable shared component like `WebDataTable` that uses generic iconography (chevrons for pagination, clear icon for search), the lack of tooltips is a significant accessibility gap because these components are instantiated across many feature screens (Properties, Payments, Rooms, Users, Tasks, etc.). Screen readers and users who are unfamiliar with standard icons may struggle with navigation.
+**Action:** When creating or modifying widely shared widgets, always ensure `IconButton` elements have descriptive tooltips to provide context, as the context cannot be inferred from the surrounding page.
