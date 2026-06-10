@@ -682,6 +682,7 @@ class _WebProfileScreenState extends ConsumerState<WebProfileScreen>
                             ? Icons.visibility_off
                             : Icons.visibility,
                       ),
+                      tooltip: _obscureCurrent ? 'Show password' : 'Hide password',
                       onPressed: () =>
                           setState(() => _obscureCurrent = !_obscureCurrent),
                     ),
@@ -704,6 +705,7 @@ class _WebProfileScreenState extends ConsumerState<WebProfileScreen>
                       icon: Icon(
                         _obscureNew ? Icons.visibility_off : Icons.visibility,
                       ),
+                      tooltip: _obscureNew ? 'Show password' : 'Hide password',
                       onPressed: () =>
                           setState(() => _obscureNew = !_obscureNew),
                     ),
@@ -728,6 +730,7 @@ class _WebProfileScreenState extends ConsumerState<WebProfileScreen>
                             ? Icons.visibility_off
                             : Icons.visibility,
                       ),
+                      tooltip: _obscureConfirm ? 'Show password' : 'Hide password',
                       onPressed: () =>
                           setState(() => _obscureConfirm = !_obscureConfirm),
                     ),

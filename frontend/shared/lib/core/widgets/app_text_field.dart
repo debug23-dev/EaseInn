@@ -50,6 +50,7 @@ class _AppTextFieldState extends State<AppTextField> {
         suffixIcon: widget.obscureText
             ? IconButton(
                 icon: Icon(_obscureText ? Icons.visibility_off : Icons.visibility),
+                tooltip: _obscureText ? 'Show text' : 'Hide text',
                 onPressed: () => setState(() => _obscureText = !_obscureText),
               )
             : null,

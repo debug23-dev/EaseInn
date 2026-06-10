@@ -1,0 +1,3 @@
+## 2024-06-25 - Missing Tooltips on Password Visibility Toggles
+**Learning:** Found a recurring accessibility issue where `IconButton`s used to toggle password visibility (e.g., in `AppTextField`, Login screen, and Profile screens) were missing `tooltip` properties. This means screen reader users and users navigating via keyboard don't get proper context about what the button does or its current state.
+**Action:** Always ensure `IconButton`s, particularly those without visible text labels like password visibility toggles, include dynamic `tooltip` properties (e.g., `tooltip: _obscureText ? 'Show password' : 'Hide password'`) to provide clear accessibility context.
