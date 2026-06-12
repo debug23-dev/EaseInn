@@ -31,6 +31,7 @@ class _StaffTaskScreenState extends ConsumerState<StaffTaskScreen> {
         actions: [
           IconButton(
             icon: const Icon(Icons.person_outline),
+            tooltip: 'Profile',
             onPressed: () => context.go('/profile'),
           ),
         ],
@@ -49,9 +50,9 @@ class _StaffTaskScreenState extends ConsumerState<StaffTaskScreen> {
               selected: {_selectedFilter},
               onSelectionChanged: (v) {
                 setState(() => _selectedFilter = v.first);
-                ref.read(taskProvider.notifier).fetchMyTasks(
-                  status: v.first.isEmpty ? null : v.first,
-                );
+                ref
+                    .read(taskProvider.notifier)
+                    .fetchMyTasks(status: v.first.isEmpty ? null : v.first);
               },
             ),
           ),
@@ -59,22 +60,31 @@ class _StaffTaskScreenState extends ConsumerState<StaffTaskScreen> {
             child: taskState.isLoading
                 ? const Center(child: CircularProgressIndicator())
                 : taskState.error != null
-                    ? Center(child: Text('Error: \${taskState.error}', style: const TextStyle(color: Colors.red)))
-                    : taskState.tasks.isEmpty
-                        ? const Center(child: Text('No tasks assigned'))
-                        : RefreshIndicator(
-                        onRefresh: () => ref.read(taskProvider.notifier).fetchMyTasks(
-                          status: _selectedFilter.isEmpty ? null : _selectedFilter,
+                ? Center(
+                    child: Text(
+                      'Error: \${taskState.error}',
+                      style: const TextStyle(color: Colors.red),
+                    ),
+                  )
+                : taskState.tasks.isEmpty
+                ? const Center(child: Text('No tasks assigned'))
+                : RefreshIndicator(
+                    onRefresh: () => ref
+                        .read(taskProvider.notifier)
+                        .fetchMyTasks(
+                          status: _selectedFilter.isEmpty
+                              ? null
+                              : _selectedFilter,
                         ),
-                        child: ListView.builder(
-                          padding: const EdgeInsets.symmetric(horizontal: 16),
-                          itemCount: taskState.tasks.length,
-                          itemBuilder: (ctx, i) {
-                            final task = taskState.tasks[i];
-                            return _TaskCard(task: task);
-                          },
-                        ),
-                      ),
+                    child: ListView.builder(
+                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      itemCount: taskState.tasks.length,
+                      itemBuilder: (ctx, i) {
+                        final task = taskState.tasks[i];
+                        return _TaskCard(task: task);
+                      },
+                    ),
+                  ),
           ),
         ],
       ),
@@ -88,19 +98,27 @@ class _TaskCard extends ConsumerWidget {
 
   Color get _statusColor {
     switch (task.status) {
-      case 'completed': return Colors.green;
-      case 'in-progress': return Colors.blue;
-      case 'blocked': return Colors.red;
-      default: return Colors.orange;
+      case 'completed':
+        return Colors.green;
+      case 'in-progress':
+        return Colors.blue;
+      case 'blocked':
+        return Colors.red;
+      default:
+        return Colors.orange;
     }
   }
 
   Color get _priorityColor {
     switch (task.priority) {
-      case 'urgent': return Colors.red;
-      case 'high': return Colors.orange;
-      case 'medium': return Colors.amber;
-      default: return Colors.grey;
+      case 'urgent':
+        return Colors.red;
+      case 'high':
+        return Colors.orange;
+      case 'medium':
+        return Colors.amber;
+      default:
+        return Colors.grey;
     }
   }
 
@@ -117,7 +135,10 @@ class _TaskCard extends ConsumerWidget {
             borderRadius: BorderRadius.circular(2),
           ),
         ),
-        title: Text('${task.title} (Assigned to: ${task.assignedToName.isNotEmpty ? task.assignedToName : "None"})', style: const TextStyle(fontWeight: FontWeight.w600)),
+        title: Text(
+          '${task.title} (Assigned to: ${task.assignedToName.isNotEmpty ? task.assignedToName : "None"})',
+          style: const TextStyle(fontWeight: FontWeight.w600),
+        ),
         subtitle: Text(
           '${task.type} • ${task.roomNumber.isNotEmpty ? "Room ${task.roomNumber}" : "No room"}',
           style: TextStyle(fontSize: 12, color: Colors.grey.shade600),
@@ -128,7 +149,10 @@ class _TaskCard extends ConsumerWidget {
             color: _statusColor.withValues(alpha: 0.1),
             borderRadius: BorderRadius.circular(8),
           ),
-          child: Text(task.status, style: TextStyle(fontSize: 11, color: _statusColor)),
+          child: Text(
+            task.status,
+            style: TextStyle(fontSize: 11, color: _statusColor),
+          ),
         ),
         children: [
           if (task.description.isNotEmpty)
@@ -136,7 +160,10 @@ class _TaskCard extends ConsumerWidget {
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
               child: Align(
                 alignment: Alignment.centerLeft,
-                child: Text(task.description, style: TextStyle(color: Colors.grey.shade600)),
+                child: Text(
+                  task.description,
+                  style: TextStyle(color: Colors.grey.shade600),
+                ),
               ),
             ),
           if (task.dueDate != null)
@@ -159,7 +186,10 @@ class _TaskCard extends ConsumerWidget {
               padding: const EdgeInsets.symmetric(horizontal: 16),
               child: Align(
                 alignment: Alignment.centerLeft,
-                child: Text('Subtasks', style: TextStyle(fontWeight: FontWeight.w600, fontSize: 13)),
+                child: Text(
+                  'Subtasks',
+                  style: TextStyle(fontWeight: FontWeight.w600, fontSize: 13),
+                ),
               ),
             ),
             ...task.subtasks.asMap().entries.map((entry) {
@@ -173,7 +203,10 @@ class _TaskCard extends ConsumerWidget {
                   // Use the API directly for subtask toggle
                   try {
                     final api = ref.read(apiClientProvider);
-                    await api.patch('/tasks/${task.id}/subtasks/$index', data: {'completed': !completed});
+                    await api.patch(
+                      '/tasks/${task.id}/subtasks/$index',
+                      data: {'completed': !completed},
+                    );
                     ref.read(taskProvider.notifier).fetchMyTasks();
                   } catch (_) {}
                 },
@@ -195,7 +228,10 @@ class _TaskCard extends ConsumerWidget {
               padding: const EdgeInsets.symmetric(horizontal: 16),
               child: Align(
                 alignment: Alignment.centerLeft,
-                child: Text('Checklist', style: TextStyle(fontWeight: FontWeight.w600, fontSize: 13)),
+                child: Text(
+                  'Checklist',
+                  style: TextStyle(fontWeight: FontWeight.w600, fontSize: 13),
+                ),
               ),
             ),
             ...task.checklist.asMap().entries.map((entry) {
@@ -207,7 +243,10 @@ class _TaskCard extends ConsumerWidget {
                 onChanged: (val) async {
                   try {
                     final api = ref.read(apiClientProvider);
-                    await api.patch('/tasks/${task.id}/checklist/$index', data: {'checked': !checked});
+                    await api.patch(
+                      '/tasks/${task.id}/checklist/$index',
+                      data: {'checked': !checked},
+                    );
                     ref.read(taskProvider.notifier).fetchMyTasks();
                   } catch (_) {}
                 },
@@ -234,17 +273,26 @@ class _TaskCard extends ConsumerWidget {
                         onPressed: () async {
                           try {
                             final api = ref.read(apiClientProvider);
-                            await api.patch('/tasks/${task.id}', data: {'status': 'in-progress'});
+                            await api.patch(
+                              '/tasks/${task.id}',
+                              data: {'status': 'in-progress'},
+                            );
                             ref.read(taskProvider.notifier).fetchMyTasks();
                             if (context.mounted) {
                               ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(content: Text('Task started'), backgroundColor: Colors.blue),
+                                const SnackBar(
+                                  content: Text('Task started'),
+                                  backgroundColor: Colors.blue,
+                                ),
                               );
                             }
                           } catch (e) {
                             if (context.mounted) {
                               ScaffoldMessenger.of(context).showSnackBar(
-                                SnackBar(content: Text('Error: $e'), backgroundColor: Colors.red),
+                                SnackBar(
+                                  content: Text('Error: $e'),
+                                  backgroundColor: Colors.red,
+                                ),
                               );
                             }
                           }
@@ -257,16 +305,23 @@ class _TaskCard extends ConsumerWidget {
                     Expanded(
                       child: ElevatedButton.icon(
                         onPressed: () async {
-                          await ref.read(taskProvider.notifier).completeTask(task.id);
+                          await ref
+                              .read(taskProvider.notifier)
+                              .completeTask(task.id);
                           if (context.mounted) {
                             ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(content: Text('Task completed!'), backgroundColor: Colors.green),
+                              const SnackBar(
+                                content: Text('Task completed!'),
+                                backgroundColor: Colors.green,
+                              ),
                             );
                           }
                         },
                         icon: const Icon(Icons.check, size: 18),
                         label: const Text('Complete'),
-                        style: ElevatedButton.styleFrom(backgroundColor: Colors.green),
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: Colors.green,
+                        ),
                       ),
                     ),
                     const SizedBox(width: 8),
@@ -275,17 +330,29 @@ class _TaskCard extends ConsumerWidget {
                         onPressed: () async {
                           try {
                             final api = ref.read(apiClientProvider);
-                            await api.patch('/tasks/${task.id}', data: {'status': 'blocked', 'notes': 'Blocked by staff'});
+                            await api.patch(
+                              '/tasks/${task.id}',
+                              data: {
+                                'status': 'blocked',
+                                'notes': 'Blocked by staff',
+                              },
+                            );
                             ref.read(taskProvider.notifier).fetchMyTasks();
                             if (context.mounted) {
                               ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(content: Text('Task marked as blocked'), backgroundColor: Colors.orange),
+                                const SnackBar(
+                                  content: Text('Task marked as blocked'),
+                                  backgroundColor: Colors.orange,
+                                ),
                               );
                             }
                           } catch (e) {
                             if (context.mounted) {
                               ScaffoldMessenger.of(context).showSnackBar(
-                                SnackBar(content: Text('Error: $e'), backgroundColor: Colors.red),
+                                SnackBar(
+                                  content: Text('Error: $e'),
+                                  backgroundColor: Colors.red,
+                                ),
                               );
                             }
                           }
@@ -307,7 +374,13 @@ class _TaskCard extends ConsumerWidget {
                     children: [
                       Icon(Icons.check_circle, color: Colors.green, size: 20),
                       const SizedBox(width: 8),
-                      Text('Completed', style: TextStyle(color: Colors.green, fontWeight: FontWeight.w600)),
+                      Text(
+                        'Completed',
+                        style: TextStyle(
+                          color: Colors.green,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
                     ],
                   ),
                   const SizedBox(height: 8),
@@ -320,7 +393,12 @@ class _TaskCard extends ConsumerWidget {
                           await api.post('/upload/single');
                           if (context.mounted) {
                             ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(content: Text('Upload feature ready — connect camera/gallery'), backgroundColor: Colors.blue),
+                              const SnackBar(
+                                content: Text(
+                                  'Upload feature ready — connect camera/gallery',
+                                ),
+                                backgroundColor: Colors.blue,
+                              ),
                             );
                           }
                         } catch (e) {}

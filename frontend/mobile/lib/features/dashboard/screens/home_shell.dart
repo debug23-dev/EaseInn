@@ -37,20 +37,24 @@ class _HomeShellState extends ConsumerState<HomeShell> {
       const BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
     ];
 
-    final routes = <String>[
-      '/dashboard',
-      '/tasks',
-      '/profile',
-    ];
+    final routes = <String>['/dashboard', '/tasks', '/profile'];
 
     return Scaffold(
       appBar: AppBar(
-        title: Text('EaseInn${isAdmin ? ' (Admin)' : isManager ? ' (Manager)' : ' (Staff)'}'),
+        title: Text(
+          'EaseInn${isAdmin
+              ? ' (Admin)'
+              : isManager
+              ? ' (Manager)'
+              : ' (Staff)'}',
+        ),
         actions: [
           IconButton(
             icon: Badge(
               isLabelVisible: notifState.unreadCount > 0,
-              label: notifState.unreadCount > 99 ? const Text('99+') : Text('${notifState.unreadCount}'),
+              label: notifState.unreadCount > 99
+                  ? const Text('99+')
+                  : Text('${notifState.unreadCount}'),
               backgroundColor: Colors.red,
               textColor: Colors.white,
               child: const Icon(Icons.notifications_outlined),
@@ -60,6 +64,7 @@ class _HomeShellState extends ConsumerState<HomeShell> {
           ),
           IconButton(
             icon: const Icon(Icons.person_outline),
+            tooltip: 'Profile',
             onPressed: () => context.go('/profile'),
           ),
         ],

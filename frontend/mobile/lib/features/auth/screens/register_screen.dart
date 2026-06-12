@@ -53,7 +53,9 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
 
   Future<void> _register() async {
     if (!_formKey.currentState!.validate()) return;
-    await ref.read(authProvider.notifier).register(
+    await ref
+        .read(authProvider.notifier)
+        .register(
           name: _nameController.text.trim(),
           email: _emailController.text.trim(),
           password: _passwordController.text,
@@ -70,7 +72,9 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
           ref.read(authProvider.notifier).logout();
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(
-              content: Text('Access denied. Only Staff roles are permitted on the mobile application.'),
+              content: Text(
+                'Access denied. Only Staff roles are permitted on the mobile application.',
+              ),
               backgroundColor: Colors.red,
             ),
           );
@@ -89,6 +93,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
       appBar: AppBar(
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
+          tooltip: 'Back to Login',
           onPressed: () => context.go('/login'),
         ),
       ),
@@ -102,7 +107,11 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  const Icon(Icons.person_add_outlined, size: 64, color: Color(0xFF0F172A)),
+                  const Icon(
+                    Icons.person_add_outlined,
+                    size: 64,
+                    color: Color(0xFF0F172A),
+                  ),
                   const SizedBox(height: 16),
                   const Text(
                     'Create Account',
