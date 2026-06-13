@@ -1,0 +1,3 @@
+## 2024-06-13 - Add tooltip to icon-only buttons in Flutter
+**Learning:** Adding a `tooltip` parameter to `IconButton` in Flutter is an essential accessibility feature. It maps natively not only to a visual hover label for mouse users but also to spoken text for screen readers (like TalkBack or VoiceOver), ensuring icon-only actions are fully understandable for all users.
+**Action:** Always include a descriptive `tooltip` for `IconButton` widgets in Flutter that only use an icon to indicate their action. When the icon state changes, the tooltip should also change accordingly (e.g., 'Show password' / 'Hide password').
