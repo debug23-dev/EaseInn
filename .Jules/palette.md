@@ -1,0 +1,3 @@
+## 2024-03-21 - Icon-Only Button Accessibility in Shared Widgets
+**Learning:** In Flutter, using core Material components like `IconButton` inside shared custom widgets (e.g., `WebDataTable`) without explicitly exposing or passing a `tooltip` parameter creates systemic accessibility issues. These missing labels compound across all screens utilizing the shared widget.
+**Action:** When building or modifying reusable widgets containing icon-only interactive elements, ensure `tooltip` properties are explicitly set with meaningful semantic labels (e.g., 'Clear search', 'Next page') so that screen readers and hover states provide necessary context for all users.
