@@ -82,6 +82,7 @@ class _WebDataTableState extends State<WebDataTable> {
                   suffixIcon: _searchQuery.isNotEmpty
                       ? IconButton(
                           icon: const Icon(Icons.clear),
+                          tooltip: 'Clear search',
                           onPressed: () {
                             _searchController.clear();
                             setState(() {
@@ -167,6 +168,7 @@ class _WebDataTableState extends State<WebDataTable> {
               children: [
                 IconButton(
                   icon: const Icon(Icons.chevron_left),
+                  tooltip: 'Previous page',
                   onPressed: _currentPage > 0
                       ? () => setState(() => _currentPage--)
                       : null,
@@ -177,6 +179,7 @@ class _WebDataTableState extends State<WebDataTable> {
                 ),
                 IconButton(
                   icon: const Icon(Icons.chevron_right),
+                  tooltip: 'Next page',
                   onPressed: _currentPage < _totalPages - 1
                       ? () => setState(() => _currentPage++)
                       : null,
