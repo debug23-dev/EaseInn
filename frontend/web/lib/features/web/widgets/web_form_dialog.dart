@@ -59,6 +59,7 @@ class WebFormDialog extends StatelessWidget {
                   ),
                   IconButton(
                     icon: const Icon(Icons.close),
+                    tooltip: 'Close dialog',
                     onPressed: () => Navigator.of(context).pop(false),
                   ),
                 ],
