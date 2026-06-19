@@ -1,0 +1,3 @@
+## 2026-06-19 - Semantic tooltips for reusable icon-only widgets
+**Learning:** Reusable shared components with icon-only actions (like obscure text toggles on text fields) frequently lack semantic text representations in this design system, creating pervasive accessibility gaps for screen readers and missing context for mouse users.
+**Action:** When building or auditing shared generic widgets (especially input decorators and custom icon buttons), ensure the `tooltip` property or semantic labeling is parameterized or dynamically updated to reflect the current state (e.g., "Show password" vs. "Hide password").
