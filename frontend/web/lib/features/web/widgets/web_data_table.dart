@@ -56,8 +56,7 @@ class _WebDataTableState extends State<WebDataTable> {
     return filtered.sublist(start, end);
   }
 
-  int get _totalPages =>
-      (_filteredRows.length / widget.rowsPerPage).ceil();
+  int get _totalPages => (_filteredRows.length / widget.rowsPerPage).ceil();
 
   @override
   Widget build(BuildContext context) {
@@ -77,11 +76,14 @@ class _WebDataTableState extends State<WebDataTable> {
                   hintText: widget.searchHint,
                   prefixIcon: const Icon(Icons.search),
                   border: const OutlineInputBorder(),
-                  contentPadding:
-                      const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                  contentPadding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 12,
+                  ),
                   suffixIcon: _searchQuery.isNotEmpty
                       ? IconButton(
                           icon: const Icon(Icons.clear),
+                          tooltip: 'Clear search',
                           onPressed: () {
                             _searchController.clear();
                             setState(() {
@@ -116,7 +118,8 @@ class _WebDataTableState extends State<WebDataTable> {
                   constraints: BoxConstraints(minWidth: constraints.maxWidth),
                   child: DataTable(
                     columnSpacing: widget.columns.length > 1
-                        ? ((constraints.maxWidth - 48) / widget.columns.length).clamp(16.0, 160.0)
+                        ? ((constraints.maxWidth - 48) / widget.columns.length)
+                              .clamp(16.0, 160.0)
                         : 24.0,
                     columns: widget.columns.asMap().entries.map((entry) {
                       final col = entry.value;
@@ -136,16 +139,16 @@ class _WebDataTableState extends State<WebDataTable> {
                     rows: _paginatedRows
                         .map((cells) => DataRow(cells: cells))
                         .toList(),
-                    sortColumnIndex:
-                        _sortColumnIndex >= 0 ? _sortColumnIndex : null,
+                    sortColumnIndex: _sortColumnIndex >= 0
+                        ? _sortColumnIndex
+                        : null,
                     sortAscending: _sortAscending,
-                    headingRowColor:
-                        WidgetStateProperty.all(Colors.grey.shade50),
-                    dataRowColor:
-                        WidgetStateProperty.all(Colors.white),
+                    headingRowColor: WidgetStateProperty.all(
+                      Colors.grey.shade50,
+                    ),
+                    dataRowColor: WidgetStateProperty.all(Colors.white),
                     border: TableBorder(
-                      horizontalInside:
-                          BorderSide(color: Colors.grey.shade100),
+                      horizontalInside: BorderSide(color: Colors.grey.shade100),
                     ),
                   ),
                 ),
@@ -159,14 +162,15 @@ class _WebDataTableState extends State<WebDataTable> {
           children: [
             Text(
               'Showing ${filtered.isEmpty ? 0 : _currentPage * widget.rowsPerPage + 1}-${((_currentPage + 1) * widget.rowsPerPage).clamp(0, filtered.length)} of ${filtered.length}',
-              style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    color: Colors.grey.shade600,
-                  ),
+              style: Theme.of(
+                context,
+              ).textTheme.bodySmall?.copyWith(color: Colors.grey.shade600),
             ),
             Row(
               children: [
                 IconButton(
                   icon: const Icon(Icons.chevron_left),
+                  tooltip: 'Previous page',
                   onPressed: _currentPage > 0
                       ? () => setState(() => _currentPage--)
                       : null,
@@ -177,6 +181,7 @@ class _WebDataTableState extends State<WebDataTable> {
                 ),
                 IconButton(
                   icon: const Icon(Icons.chevron_right),
+                  tooltip: 'Next page',
                   onPressed: _currentPage < _totalPages - 1
                       ? () => setState(() => _currentPage++)
                       : null,

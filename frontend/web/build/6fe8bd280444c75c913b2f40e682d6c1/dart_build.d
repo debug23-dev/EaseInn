@@ -1,0 +1,1 @@
+ /app/frontend/web/build/6fe8bd280444c75c913b2f40e682d6c1/dart_build_result.json:  /app/frontend/web/.dart_tool/package_config.json /app/frontend/web/pubspec.yaml /opt/flutter/bin/cache/dart-sdk/version
