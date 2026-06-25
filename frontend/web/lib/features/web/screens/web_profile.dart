@@ -205,9 +205,14 @@ class _WebProfileScreenState extends ConsumerState<WebProfileScreen>
                       children: [
                         CircleAvatar(
                           radius: 36,
-                          backgroundColor: const Color(0xFF0F172A).withOpacity(0.1),
-                          backgroundImage: (user?.profileImage.isNotEmpty == true)
-                              ? NetworkImage(resolveImageUrl(user!.profileImage))
+                          backgroundColor: const Color(
+                            0xFF0F172A,
+                          ).withOpacity(0.1),
+                          backgroundImage:
+                              (user?.profileImage.isNotEmpty == true)
+                              ? NetworkImage(
+                                  resolveImageUrl(user!.profileImage),
+                                )
                               : null,
                           child: (user?.profileImage.isNotEmpty != true)
                               ? Text(
@@ -232,7 +237,11 @@ class _WebProfileScreenState extends ConsumerState<WebProfileScreen>
                               shape: BoxShape.circle,
                               border: Border.all(color: Colors.white, width: 2),
                             ),
-                            child: const Icon(Icons.camera_alt, size: 14, color: Colors.white),
+                            child: const Icon(
+                              Icons.camera_alt,
+                              size: 14,
+                              color: Colors.white,
+                            ),
                           ),
                         ),
                       ],
@@ -682,6 +691,9 @@ class _WebProfileScreenState extends ConsumerState<WebProfileScreen>
                             ? Icons.visibility_off
                             : Icons.visibility,
                       ),
+                      tooltip: _obscureCurrent
+                          ? 'Show password'
+                          : 'Hide password',
                       onPressed: () =>
                           setState(() => _obscureCurrent = !_obscureCurrent),
                     ),
@@ -704,6 +716,7 @@ class _WebProfileScreenState extends ConsumerState<WebProfileScreen>
                       icon: Icon(
                         _obscureNew ? Icons.visibility_off : Icons.visibility,
                       ),
+                      tooltip: _obscureNew ? 'Show password' : 'Hide password',
                       onPressed: () =>
                           setState(() => _obscureNew = !_obscureNew),
                     ),
@@ -728,6 +741,9 @@ class _WebProfileScreenState extends ConsumerState<WebProfileScreen>
                             ? Icons.visibility_off
                             : Icons.visibility,
                       ),
+                      tooltip: _obscureConfirm
+                          ? 'Show password'
+                          : 'Hide password',
                       onPressed: () =>
                           setState(() => _obscureConfirm = !_obscureConfirm),
                     ),
@@ -857,17 +873,25 @@ class _WebProfileScreenState extends ConsumerState<WebProfileScreen>
         final response = await api.dio.post('/upload/single', data: formData);
         final rawUrl = response.data['data']['url'] as String;
         final fullUrl = resolveImageUrl(rawUrl);
-        await ref.read(userProvider.notifier).updateProfile(profileImage: fullUrl);
+        await ref
+            .read(userProvider.notifier)
+            .updateProfile(profileImage: fullUrl);
         await ref.read(authProvider.notifier).refreshUser();
         if (context.mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Profile image updated'), backgroundColor: Color(0xFF0F172A)),
+            const SnackBar(
+              content: Text('Profile image updated'),
+              backgroundColor: Color(0xFF0F172A),
+            ),
           );
         }
       } catch (e) {
         if (context.mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('Upload failed: $e'), backgroundColor: Colors.red),
+            SnackBar(
+              content: Text('Upload failed: $e'),
+              backgroundColor: Colors.red,
+            ),
           );
         }
       }
