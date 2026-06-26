@@ -1,0 +1,3 @@
+## 2024-05-18 - Dynamic Tooltips for State-Toggling Icon Buttons
+**Learning:** In Flutter, icon-only buttons (like `IconButton`) lack accessibility out of the box for both screen readers and hover states. When these buttons toggle state (like showing/hiding a password), a static `tooltip` is insufficient and can be misleading.
+**Action:** Always apply dynamic `tooltip` properties to state-toggling icon buttons. The tooltip text should reflect the *action* that will occur when pressed, or the current state it represents (e.g., `tooltip: _isObscured ? 'Show password' : 'Hide password'`). This ensures context is maintained across state changes for all users.
